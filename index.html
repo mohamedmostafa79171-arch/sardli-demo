@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سردلي | بوتات شات ومحتوى بالذكاء الاصطناعي</title>
+<meta name="description" content="سردلي بتبني بوتات شات للمحلات والمطاعم والعيادات، وبتعمل محتوى وريلز بالذكاء الاصطناعي.">
+<meta name="theme-color" content="#1a0f45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#1a0f45;--card:#2b1b6b;--g:#ff7a59;--t:#ffffff;--m:#cfc6f5;--c:#22d3ee;--grad:linear-gradient(135deg,#ff4f9a,#ff9a3c)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;background:#1a0f45e6;backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid #ffffff12}
+header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:1.5rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:18px;font-size:.95rem;color:var(--m)}
+.btn{display:inline-block;background:var(--grad);color:#1a0f45;box-shadow:0 6px 18px #ff4f9a55;font-weight:700;padding:12px 24px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.o{background:transparent;color:var(--t);border:1.5px solid #ffffff66;box-shadow:none}
+.hero{padding:64px 0 48px;display:grid;gap:32px;grid-template-columns:1.2fr 1fr;align-items:center}
+h1{font-size:2.6rem;line-height:1.35}
+h1 span+span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--m);margin:16px 0 24px;font-size:1.1rem}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.chat{background:var(--card);border:1px solid #ffffff22;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px #0006}
+.b{padding:10px 14px;border-radius:14px;max-width:85%;font-size:.95rem}
+.b.u{background:#4a3794;align-self:flex-start;border-end-start-radius:4px}
+.b.s{background:#0e7490;align-self:flex-end;border-end-end-radius:4px}
+section{padding:36px 0}
+h2{font-size:1.8rem;margin-bottom:8px}
+.sub{color:var(--m);margin-bottom:28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border-radius:16px;padding:22px;border:1px solid #ffffff18}
+.card .i{width:14px;height:14px;border-radius:50%;background:var(--grad);margin-bottom:6px}
+.card h3{margin:8px 0 4px}
+.card p{color:var(--m);font-size:.95rem}
+.steps{counter-reset:s}
+.steps .card::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--g);color:#052e16;font-weight:800;margin-bottom:8px}
+video{width:100%;border-radius:16px;background:#000;max-height:520px}
+.reel{max-width:300px;margin:auto}
+.samples{display:grid;gap:24px;grid-template-columns:1fr 1fr;align-items:center}
+form{width:100%;background:var(--card);border-radius:20px;padding:24px;display:grid;gap:14px;max-width:620px}
+label{min-width:0;font-size:.9rem;color:var(--m);display:grid;gap:6px}
+input,select,textarea{width:100%;min-width:0;font:inherit;background:#1a0f45;color:var(--t);border:1px solid #ffffff44;border-radius:10px;padding:11px}
+.pay{margin-top:14px}.note{font-size:.85rem;color:var(--m)}
+footer{padding:32px 0;text-align:center;color:var(--m);border-top:1px solid #ffffff12;font-size:.9rem}
+.set{background:#12093a;border-bottom:1px solid #ffffff12;font-size:.85rem}
+.set .w{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:8px;padding-bottom:8px}
+.set label{display:flex;align-items:center;gap:6px;color:var(--m)}
+.set select{padding:5px 8px;font-size:.85rem;max-width:170px}
+#clk{color:var(--c);margin-inline-start:auto}
+#inst{display:none}
+@media(max-width:760px){.set select{max-width:46vw}#clk{margin:0}}
+@media(max-width:760px){.hero,.samples{grid-template-columns:1fr}h1{font-size:1.9rem}nav a:not(.keep){display:none}.hero{padding-top:36px}}
+</style>
+</head>
+<body>
+<div class="set"><div class="w">
+<label><span data-i="set_lang"></span><select id="sl"></select></label>
+<label><span data-i="set_country"></span><select id="sc"></select></label>
+<label><span data-i="set_tz"></span><select id="st2"></select></label>
+<label><span data-i="set_cur"></span><b id="cur"></b></label>
+<span id="clk"></span></div></div>
+<header><div class="w"><a href="#" class="logo">سردلي</a>
+<nav><a href="#services" data-i="nav_services"></a><a href="#samples" data-i="nav_samples"></a><a class="keep" href="#request" data-i="nav_request"></a></nav></div></header>
+<main class="w">
+<div class="hero"><div>
+<h1><span data-i="h1a"></span> <span data-i="h1b"></span></h1>
+<p data-i="hero_p"></p>
+<div class="row"><a class="btn" href="#request" data-i="btn_request"></a><a class="btn o" href="https://ig.me/m/sar_dli" target="_blank" rel="noopener" data-i="btn_ig"></a><button class="btn o" id="inst" data-i="btn_install"></button></div></div>
+<div class="chat"><div class="b u" data-i="c1"></div><div class="b s" data-i="c2"></div><div class="b u" data-i="c3"></div><div class="b s" data-i="c4"></div><div class="b s" data-i="c5"></div></div></div>
+<section id="services"><h2 data-i="sv_h"></h2><div class="grid"><div class="card"><div class="i"></div><h3 data-i="s1t"></h3><p data-i="s1d"></p></div><div class="card"><div class="i"></div><h3 data-i="s2t"></h3><p data-i="s2d"></p></div><div class="card"><div class="i"></div><h3 data-i="s3t"></h3><p data-i="s3d"></p></div><div class="card"><div class="i"></div><h3 data-i="s4t"></h3><p data-i="s4d"></p></div><div class="card"><div class="i"></div><h3 data-i="s5t"></h3><p data-i="s5d"></p></div><div class="card"><div class="i"></div><h3 data-i="s6t"></h3><p data-i="s6d"></p></div></div></section>
+<section id="samples"><h2 data-i="sm_h"></h2><div class="samples">
+<div class="reel"><video controls preload="metadata" playsinline poster="media/poster.jpg" src="media/demo-reel.mp4"></video></div>
+<div><h3 data-i="dm_t"></h3><p class="sub" data-i="dm_d"></p><a class="btn" href="#request" data-i="dm_b"></a></div></div></section>
+
+<section id="request"><h2 data-i="rq_h"></h2><p class="sub" data-i="rq_s"></p>
+<form id="f">
+<label><span data-i="f_name"></span><input name="name" required autocomplete="name"></label>
+<label><span data-i="f_biz"></span><select name="biz" id="biz"></select></label>
+<label><span data-i="f_svc"></span><select name="svc" id="svc"></select></label>
+<label><span data-i="f_contact"></span><input name="contact" required></label>
+<label><span data-i="f_msg"></span><textarea name="msg" rows="3"></textarea></label>
+<button class="btn" type="submit" data-i="f_go"></button>
+<p class="note" id="st" data-i="f_note"></p></form>
+<p class="note pay"><b data-i="pay_t"></b>: <span data-i="pay_d"></span></p>
+<p class="note" style="margin-top:14px"><span data-i="or_dm"></span> <a href="https://instagram.com/sar_dli" target="_blank" rel="noopener" style="color:var(--c)">@sar_dli</a></p>
+</section></main>
+<footer>© سردلي · <a href="https://instagram.com/sar_dli" target="_blank" rel="noopener">@sar_dli</a></footer>
+<script src="i18n.js"></script><script src="app.js"></script>
+</body></html>
